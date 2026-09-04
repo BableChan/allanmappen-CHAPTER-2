@@ -1,36 +1,34 @@
-﻿List<string> Partier = ["1. Pirat Partiet", "2. NTI Partiet", "3. Joakim von Anka Partiet", "4. Barkarbyiska Makterna", "5. Nykvarn Demokraterna"];
-List<string> röster = [];
-while (true)
+﻿List<string> partierLista = ["1. Pirat Partiet", "2. NTI Partiet", "3. Joakim von Anka Partiet", "4. Barkarbyiska Makterna", "5. Nykvarn Demokraterna"];
+List<int> rösterLista = [0, 0, 0, 0, 0];
+bool körValLoop = true;
+
+while (körValLoop == true)
 {
-    foreach (var parti in Partier)
+    foreach (var parti in partierLista)
     {
         Console.WriteLine(parti);
     }
-
-    string partiVal = Console.ReadLine();
-
-    if (partiVal.ToLower() == "q")
+    string val = Console.ReadLine();
+    int valInt;
+    if (val == "")
     {
-        break;
+        Console.Clear();
+        for (int i = 0; i < partierLista.Count; i++)
+        {
+            Console.WriteLine($"{partierLista[i]}: {rösterLista[i]}");
+        }
+        körValLoop = false;
+        Console.ReadLine();
+
     }
-    röster.Add(partiVal);
-
-    Console.Clear();
-}
-
-int barkarbyiskaMakterna = 0;
-for (int i = 0; i < röster.Count; i++)
-{
-    string röst = röster[i];
-
-    if (röst == "1")
+    else if (int.TryParse(val, out valInt) == false || partierLista.Count + 1 <= valInt)
     {
-        barkarbyiskaMakterna++;
+        Console.Clear();
+        Console.WriteLine("try again");
     }
-    else if (röst == "2")
+    else
     {
-
+        rösterLista[valInt - 1] = rösterLista[valInt - 1] + 1;
+        Console.Clear();
     }
 }
-
-Console.WriteLine("");
